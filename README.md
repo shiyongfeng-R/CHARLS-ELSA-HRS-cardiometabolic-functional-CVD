@@ -9,6 +9,7 @@ This repository contains R code only. It contains **no data** from CHARLS, ELSA,
 - `scripts/20_…27_*.R` — primary analyses, multiple imputation, interval-censored and competing-risk models, standardised risks, sensitivity analyses, tables and figures (the “V35” analysis set). Script `19_correct_hrs_dyslipidemia_mapping.R` is **not included**: it hard-codes one HRS participant ID and must not be made public (author decision, 2026-12-03).
 - `scripts/v36/` — SES, selection and biomarker-defined sensitivity analyses.
 - `scripts/v38/` — incremental prediction, myocardial-infarction endpoints, selection analyses.
+- `scripts/v42/` — unadjusted current-state hazard ratios (Table 2).
 - `scripts/v39/` — interview-date horizon audit, prediction validation, date-based probabilities, functional-vulnerability increment.
 
 ## Use

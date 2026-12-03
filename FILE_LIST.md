@@ -18,6 +18,7 @@ Sources: copies already on the box (V35, V36, V38, V39 analysis folders) and thr
 | scripts/v36/00_inspect_names_only.R, 00_paths_and_helpers.R, 01_…, 02_…, 03_… | V36_analyses/scripts | SES/selection/biomarker/ASCVD sensitivity |
 | scripts/v38/00_paths_and_helpers.R, 01_incremental_prediction.R, 02_mi_outcomes.R, 03_selection_bias.R, 04_tminus4_interview_status.R | V38_analyses/scripts | incremental prediction, MI outcome, selection |
 | scripts/v39/00_paths_and_helpers.R, 01_time_window_audit.R, 02_prediction_validation.R, 03_date_based_probabilities_and_hr.R, 04_functional_increment_association.R | V39_analyses/scripts | five-year horizon audit, validation, functional increment |
+| scripts/v42/01_unadjusted_current_state_hr.R | new in V42 | unadjusted hazard ratios for the current T0 four-level state (Table 2 unadjusted rows); aggregate output only |
 
 
 **Excluded by author decision (2026-12-03):**
