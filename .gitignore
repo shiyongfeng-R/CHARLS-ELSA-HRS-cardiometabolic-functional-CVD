@@ -1,0 +1,13 @@
+# Never commit data or individual-level intermediates
+*.dta
+*.rds
+*.RData
+*.rda
+*.parquet
+*.sas7bdat
+*.tsv
+scratch/
+data/
+logs/
+.Rproj.user/
+.DS_Store
