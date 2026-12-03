@@ -1,4 +1,4 @@
-# Proposed file list (26 R scripts; ~8,900 lines)
+# File list (26 R scripts + 1 Python figure script)
 
 Sources: copies already on the box (V35, V36, V38, V39 analysis folders) and three upstream scripts copied from the Mac (code only).
 
@@ -16,13 +16,14 @@ Sources: copies already on the box (V35, V36, V38, V39 analysis folders) and thr
 | scripts/26_run_v35_core_history_sensitivities.R | v35/scripts/26_… | history-term sensitivity analyses |
 | scripts/27_build_v35_publication_tables_figures.R | v35/scripts/27_… | tables and figures |
 | scripts/v36/00_inspect_names_only.R, 00_paths_and_helpers.R, 01_…, 02_…, 03_… | V36_analyses/scripts | SES/selection/biomarker/ASCVD sensitivity |
-| scripts/v38/00_paths_and_helpers.R, 01_incremental_prediction.R, 02_mi_outcomes.R, 03_selection_bias.R, 04_tminus4_interview_status.R | V38_analyses/scripts | incremental prediction, MI outcome, selection |
+| scripts/v38/00_paths_and_helpers.R, 01_incremental_prediction.R, 02_mi_outcomes.R, 03_selection_bias.R, 04_tminus4_interview_status.R | V38_analyses/scripts | incremental prediction (01, superseded by v39/02), MI outcome, selection |
 | scripts/v39/00_paths_and_helpers.R, 01_time_window_audit.R, 02_prediction_validation.R, 03_date_based_probabilities_and_hr.R, 04_functional_increment_association.R | V39_analyses/scripts | five-year horizon audit, validation, functional increment |
+| scripts/v43/make_main_figures.py | new in V43 | main Figures 1–3 from aggregate CSVs (no participant data) |
 | scripts/v42/01_unadjusted_current_state_hr.R | new in V42 | unadjusted hazard ratios for the current T0 four-level state (Table 2 unadjusted rows); aggregate output only |
 
 
 **Excluded by author decision (2026-12-03):**
-- `19_correct_hrs_dyslipidemia_mapping.R` (v35/scripts/19_…). This script hard-codes one HRS participant ID to blank that person’s `joint_tminus4`. It is not included in the release because it contains an individual identifier and must not be made public. The original remains only in the private analysis folders on the author’s computer (not in this draft).
+- `19_correct_hrs_dyslipidemia_mapping.R` (v35/scripts/19_…). This script hard-codes one HRS participant ID to blank that person’s `joint_tminus4`. It is not included in the release because it contains an individual identifier (consequence: released code gives HRS n = 8,829; paper n = 8,828) and must not be made public. The original remains only in the private analysis folders on the author’s computer (not in this draft).
 
 **Not included (author decision):**
 - V35 `28_build_v35_ehj_word_package.py`, `29_audit_v35_package.py`, `30_build_v35_graphical_abstract.R` (journal-package/Word/graphical-abstract helpers; the V35 EHJ wording is obsolete).
