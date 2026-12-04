@@ -93,8 +93,8 @@ walk_roots <- c(
   file.path(charls2, "reanalysis_v6"),
   file.path(charls2, "three_cohort_results_v3"),
   file.path(charls2, "three_cohort_results_v2"),
-  file.path(charls2, "charlsR_elsaR_GlobalAgingR_repeat_v1"),
-  file.path(charls2, "globalagingr_only_repeat_v1")
+  file.path(charls2, "<LOCAL_HARMONIZED_REPEAT_V1>"),
+  file.path(charls2, "<LOCAL_HARMONIZED_ONLY_REPEAT_V1>")
 )
 for (rr in walk_roots) {
   cat("\n-- tree (depth 3) of", rr, "--\n")

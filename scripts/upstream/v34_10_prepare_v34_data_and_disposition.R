@@ -1,7 +1,8 @@
 #!/usr/bin/env Rscript
 
 suppressPackageStartupMessages({
-  library(GlobalAgingR)
+  # <LOCAL_HARMONIZED_DATA_LOADER>: load locally prepared harmonized data
+  # harmonized analysis files prepared locally from the public H-CHARLS, Harmonized ELSA and RAND/H-HRS releases
   library(data.table)
   library(dplyr)
   library(tidyr)
@@ -169,9 +170,9 @@ derive_primary_states <- function(d) {
 }
 
 raw_configs <- list(
-  CHARLS = list(data = GlobalAgingR::charls, id = "ID", waves = c(1L, 3L)),
-  ELSA = list(data = GlobalAgingR::elsa, id = "idauniqc", waves = c(4L, 6L)),
-  HRS = list(data = GlobalAgingR::hrs, id = "hhidpn", waves = c(8L, 10L))
+  CHARLS = list(data = `<LOCAL_HARMONIZED_CHARLS>`, id = "ID", waves = c(1L, 3L)),
+  ELSA = list(data = `<LOCAL_HARMONIZED_ELSA>`, id = "idauniqc", waves = c(4L, 6L)),
+  HRS = list(data = `<LOCAL_HARMONIZED_HRS>`, id = "hhidpn", waves = c(8L, 10L))
 )
 
 extract_raw_validation <- function(cohort_name, cfg, ids) {

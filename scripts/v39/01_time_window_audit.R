@@ -1,11 +1,11 @@
 #!/usr/bin/env Rscript
 # V39 script 01: audit of the time variable and the 5-year horizon.
 # The V35 follow-up time is (wave year of first positive report or last observed wave) - (T0 wave year),
-# built from GlobalAgingR long files (V6 script, wave->year recode). Here actual interview year/month
+# built from harmonized analysis files prepared locally from the public H-CHARLS, Harmonized ELSA and RAND/H-HRS releases (V6 script, wave->year recode). Here actual interview year/month
 # (CHARLS iwy/iwm; ELSA iwindy/iwindm; HRS iwendy/iwendm) are linked to rebuild date-based times.
 # Writes aggregate CSVs to results/ and a participant-level scratch file to scratch/ (stays on this Mac).
 source("<LOCAL_ROOT>/charls_2/dynamic_burden_results_v39_review2_analyses/scripts/00_paths_and_helpers.R")
-suppressPackageStartupMessages(library(GlobalAgingR))
+# <LOCAL_HARMONIZED_DATA_LOADER>: load locally prepared harmonized data
 session_stamp("01_time_window_audit")
 log_message("===== V39 script 01 start =====")
 scratch_dir <- file.path(v39_root, "scratch")
@@ -22,7 +22,7 @@ spec <- list(
 out_all <- list(); match_rows <- list(); month_rows <- list()
 for (cc in cohorts) {
   s <- spec[[cc]]
-  d <- get(s$obj, envir = asNamespace("GlobalAgingR"))
+  d <- get(s$obj, envir = asNamespace("<LOCAL_HARMONIZED_DATA>"))
   d <- as.data.frame(lapply(as.data.frame(d)[, c(s$id, "wave", s$y, s$m)], function(x) as.vector(haven::zap_labels(x))))
   d <- d[d$wave %in% s$waves, ]
   names(d) <- c("id", "wave", "iy", "im")

@@ -1,7 +1,8 @@
 #!/usr/bin/env Rscript
 
 suppressPackageStartupMessages({
-  library(GlobalAgingR)
+  # <LOCAL_HARMONIZED_DATA_LOADER>: load locally prepared harmonized data
+  # harmonized analysis files prepared locally from the public H-CHARLS, Harmonized ELSA and RAND/H-HRS releases
   library(dplyr)
   library(tidyr)
   library(purrr)
@@ -353,9 +354,9 @@ wave_to_year <- function(cohort, wave) {
 }
 
 configs <- list(
-  CHARLS = list(dat = GlobalAgingR::charls, id = "ID", exposure_waves = c(1, 3), t0_wave = 3, follow_waves = 4:5),
-  ELSA = list(dat = GlobalAgingR::elsa, id = "idauniqc", exposure_waves = c(4, 6), t0_wave = 6, follow_waves = 7:9),
-  HRS = list(dat = GlobalAgingR::hrs, id = "hhidpn", exposure_waves = c(8, 10), t0_wave = 10, follow_waves = 11:15)
+  CHARLS = list(dat = `<LOCAL_HARMONIZED_CHARLS>`, id = "ID", exposure_waves = c(1, 3), t0_wave = 3, follow_waves = 4:5),
+  ELSA = list(dat = `<LOCAL_HARMONIZED_ELSA>`, id = "idauniqc", exposure_waves = c(4, 6), t0_wave = 6, follow_waves = 7:9),
+  HRS = list(dat = `<LOCAL_HARMONIZED_HRS>`, id = "hhidpn", exposure_waves = c(8, 10), t0_wave = 10, follow_waves = 11:15)
 )
 
 standardise_cohort <- function(cohort, cfg) {

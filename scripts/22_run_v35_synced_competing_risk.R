@@ -5,7 +5,8 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(forcats)
   library(ggplot2)
-  library(GlobalAgingR)
+  # <LOCAL_HARMONIZED_DATA_LOADER>: load locally prepared harmonized data
+  # harmonized analysis files prepared locally from the public H-CHARLS, Harmonized ELSA and RAND/H-HRS releases
   library(haven)
   library(mice)
   library(mitml)
@@ -169,8 +170,8 @@ completed <- setNames(lapply(cohorts, function(cc) {
 }), cohorts)
 
 # Rebuild mortality linkage directly against the exact V35 participant IDs.
-charls_raw <- as.data.frame(GlobalAgingR::charls)
-hrs_raw <- as.data.frame(GlobalAgingR::hrs)
+charls_raw <- as.data.frame(`<LOCAL_HARMONIZED_CHARLS>`)
+hrs_raw <- as.data.frame(`<LOCAL_HARMONIZED_HRS>`)
 
 charls_death_long <- charls_raw %>%
   transmute(
